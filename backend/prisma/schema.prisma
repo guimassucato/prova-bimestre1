@@ -1,0 +1,26 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Destino {
+  id       Int    @id @default(autoincrement())
+  nome     String
+  viagemId Int
+  Viagem   Viagem @relation(fields: [viagemId], references: [id], onDelete: Cascade)
+}
+
+model Viagem {
+  id          Int       @id @default(autoincrement())
+  nome        String
+  dataSaida   DateTime
+  dataChegada DateTime
+  valor       Float
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  Destino     Destino[]
+}

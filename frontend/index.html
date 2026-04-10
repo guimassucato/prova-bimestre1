@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>viagem</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <h1 id="form-title">Cadastro de Viagem</h1>
+
+    <form id="viagem-form" class="card">
+      <label for="nome">Nome</label>
+      <input id="nome" type="text" required />
+
+      <label for="dataSaida">Data de saida</label>
+      <input id="dataSaida" type="date" required />
+
+      <label for="dataChegada">Data de chegada</label>
+      <input id="dataChegada" type="date" required />
+
+      <label for="valor">Valor</label>
+      <input id="valor" type="number" step="0.01" min="0" required />
+
+      <label>Destinos</label>
+      <div id="destinos-list" class="destinos-list"></div>
+      <button id="add-destino-btn" type="button">Adicionar destino</button>
+
+      <button id="submit-btn" type="submit">Salvar</button>
+      <button id="cancel-edit-btn" type="button" hidden>Cancelar edicao</button>
+      <p id="status"></p>
+    </form>
+
+    <section class="card">
+      <h2>Lista</h2>
+      <div id="viagem-container"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
